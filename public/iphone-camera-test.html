@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone摄像头测试</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2563eb; }
+        .test-zone { 
+            border: 2px dashed #cbd5e1; 
+            border-radius: 8px; 
+            padding: 20px; 
+            margin: 20px 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .camera-preview {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: #000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px auto;
+        }
+        .status {
+            background: #e0f2fe;
+            border-left: 3px solid #2563eb;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+        .error {
+            background: #fee2e2;
+            border-left-color: #ef4444;
+        }
+        .success {
+            background: #d1fae5;
+            border-left-color: #10b981;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #1e40af;
+        }
+        .diagnostic-info {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+        .diagnostic-info div {
+            margin: 3px 0;
+        }
+        .url-info {
+            background: #fff3e0;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 iPhone摄像头测试</h1>
+        <div class="status" id="initialStatus">
+            检测iPhone设备并准备摄像头访问测试...
+        </div>
+        
+        <div class="url-info" id="urlInfo">
+            检测当前访问地址...
+        </div>
+        
+        <div class="diagnostic-info" id="diagnosticInfo">
+            环境诊断进行中...
+        </div>
+        
+        <div class="test-zone" id="cameraTestZone">
+            <div id="cameraPlaceholder">
+                <p>摄像头测试尚未开始</p>
+                <button onclick="startCameraTest()">开始摄像头测试</button>
+            </div>
+        </div>
+        
+        <div id="testResults"></div>
+    </div>
+
+    <script>
+        // 诊断系统信息
+        function updateDiagnostics() {
+            const info = {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                protocol: location.protocol,
+                hostname: location.hostname,
+                port: location.port,
+                href: location.href,
+                userAgentIncludesIPhone: /iPhone/.test(navigator.userAgent),
+                userAgentIncludesSafari: /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent),
+                supportsGetUserMedia: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+                onHTTPS: location.protocol === 'https:',
+                onSameNetwork: location.hostname.includes('192.168.') || location.hostname.includes('10.') || location.hostname.includes('localhost'),
+                isLocalIP: /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)
+            };
+            
+            let diagnosticHTML = '<strong>系统诊断信息:</strong><br>';
+            for (let key in info) {
+                diagnosticHTML += `<div>${key}: <strong>${info[key]}</strong></div>`;
+            }
+            document.getElementById('diagnosticInfo').innerHTML = diagnosticHTML;
+        }
+        
+        // 更新URL信息
+        function updateURLInfo() {
+            let urlInfoHTML = `<strong>当前访问地址:</strong> ${location.href}<br>`;
+            
+            const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            const isHTTPS = location.protocol === 'https:';
+            const isLocalIP = /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname);
+            
+            if (isIOS && !isHTTPS && isLocalIP) {
+                urlInfoHTML += `<div class="status error">⚠️ iOS Safari + 本地IP地址可能导致摄像头访问问题</div>`;
+                urlInfoHTML += `<strong>建议:</strong> 请尝试以下几种方式：<br>`;
+                urlInfoHTML += `1. 使用HTTPS地址（如可用）<br>`;
+                urlInfoHTML += `2. 使用hostname（如http://computer.local:3000）<br>`;
+                urlInfoHTML += `3. 使用localhost（仅限本机测试）`;
+            } else if (isIOS && isHTTPS) {
+                urlInfoHTML += `<div class="status success">✅ HTTPS已启用 - iOS Safari安全连接</div>`;
+                urlInfoHTML += `👍 iPhone摄像头访问应该可以正常工作`;
+            } else if (isIOS) {
+                urlInfoHTML += `<div class="status warning">⚠️ iOS设备检测 - 但可能受安全限制</div>`;
+            } else {
+                urlInfoHTML += `<div class="status success">✅ 非iOS设备，摄像头访问应该正常</div>`;
+            }
+            
+            document.getElementById('urlInfo').innerHTML = urlInfoHTML;
+        }
+        
+        // iOS 专用摄像头测试
+        function testIOSCamera() {
+            const testZone = document.getElementById('cameraTestZone');
+            const initialStatus = document.getElementById('initialStatus');
+            
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                testZone.innerHTML = `
+                    <div class="status error">
+                        <p>❌ getUserMedia不支持</p>
+                        <p>请使用Safari或Chrome浏览器</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // iOS优化的约束
+            const iosConstraints = {
+                video: {
+                    facingMode: 'user', // front camera
+                    width: { ideal: 640, min: 320, max: 1280 },
+                    height: { ideal: 480, min: 240, max: 720 },
+                    frameRate: { ideal: 30, min: 15 }
+                },
+                audio: false // important for iOS
+            };
+            
+            testZone.innerHTML = `
+                <div class="status">
+                    <p>📹 正在请求iPhone摄像头...</p>
+                </div>
+            `;
+            
+            navigator.mediaDevices.getUserMedia(iosConstraints)
+                .then(stream => {
+                    console.log('✅ iPhone摄像头访问成功！');
+                    
+                    testZone.innerHTML = `
+                        <div class="status success">
+                            <p>✅ iPhone摄像头访问成功！</p>
+                            <p>现在您可以查看实时摄像头画面</p>
+                        </div>
+                        <div class="camera-preview">
+                            <video id="testVideo" style="max-width: 100%; max-height: 100%;" autoplay playsinline muted></video>
+                        </div>
+                    `;
+                    
+                    const video = document.getElementById('testVideo');
+                    video.srcObject = stream;
+                    video.play();
+                    
+                    // 3秒后停止流并显示结果
+                    setTimeout(() => {
+                        stream.getTracks().forEach(track => track.stop());
+                        showTestResults(true, 'iPhone摄像头测试通过');
+                    }, 3000);
+                })
+                .catch(err => {
+                    console.error('❌ iPhone摄像头访问失败:', err);
+                    
+                    let errorMsg = 'iPhone摄像头访问失败';
+                    
+                    if (err.name === 'NotAllowedError') {
+                        errorMsg = '请允许网站访问摄像头（检查Safari设置）';
+                    } else if (err.name === 'DevicesNotFoundError') {
+                        errorMsg = '未检测到摄像头 - 请检查iPhone设置';
+                    } else if (err.name === 'SecurityError') {
+                        errorMsg = '安全限制：请确保使用HTTPS或localhost';
+                    }
+                    
+                    testZone.innerHTML = `
+                        <div class="status error">
+                            <p>❌ ${errorMsg}</p>
+                            <div style="font-size: 12px; margin-top: 10px; color: #64748b;">
+                                <p>错误详情: ${err.name || 'Unknown'}, ${err.message || '未知错误'}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    showTestResults(false, errorMsg);
+                });
+        }
+        
+        // 显示测试结果
+        function showTestResults(success, message) {
+            const resultsDiv = document.getElementById('testResults');
+            const statusClass = success ? 'success' : 'error';
+            const emoji = success ? '✅' : '❌';
+            
+            resultsDiv.innerHTML = `
+                <div class="status ${statusClass}">
+                    <h3>${emoji} 测试结果</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+            
+            // 生成改进建议
+            setTimeout(() => {
+                provideSolutions(success);
+            }, 1000);
+        }
+        
+        // 提供iPhone摄像头访问的解决方案
+        function provideSolutions(testSuccess) {
+            const resultsDiv = document.getElementById('testResults');
+            const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            
+            if (testSuccess && isIOS) {
+                resultsDiv.innerHTML += `
+                    <div class="status success">
+                        <h4>🎉 iPhone摄像头正常工作！</h4>
+                        <p>您的iPhone现在可以正常使用摄像头功能了。</p>
+                        <p>如需其他设备访问本iPhone摄像头，请使用上方的"Share Camera"功能。</p>
+                    </div>
+                `;
+            } else if (!testSuccess && isIOS) {
+                resultsDiv.innerHTML += `
+                    <div class="diagnostic-info">
+                        <h4>🔧 iPhone摄像头访问解决方案</h4>
+                        <p><strong>1. 检查Safari设置：</strong></p>
+                        <ul>
+                            <li>打开iPhone"设置"应用</li>
+                            <li>找到并点击"Safari"</li>
+                            <li>向下滚动到"相机"部分</li>
+                            <li>确保网站请求摄像头访问已被允许</li>
+                        </ul>
+                        
+                        <p><strong>2. 使用正确HTTP访问：</strong></p>
+                        <ul>
+                            <li>避免使用192.168.x.x或10.x.x.x格式的IP地址</li>
+                            <li>尝试使用http://localhost:3000（仅限本机）</li>
+                            <li>设置hostname（如backapplicator.local）</li>
+                        </ul>
+                        
+                        <p><strong>3. 重启Safari：</strong></p>
+                        <ul>
+                            <li>关闭Safari后台应用</li>
+                            <li>重新打开网站</li>
+                            <li>重新尝试启用摄像头</li>
+                        </ul>
+                        
+                        <p><strong>4. 技术信息：</strong></p>
+                        <p>iPhone/Safari组合对本地IP地址有严格的安全限制。请使用hostname或确保网络环境支持。</p>
+                    </div>
+                `;
+            } else if (!isIOS) {
+                resultsDiv.innerHTML += `
+                    <div class="status">
+                        <h4>🤖 非iOS设备</h4>
+                        <p>您当前使用的是${navigator.platform}设备，摄像头访问应该正常。</p>
+                        <p>如果您需要跨设备摄像头共享功能，请在电脑端启用"Share Camera"。</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function startCameraTest() {
+            console.log('=== 开始iPhone摄像头测试 ===');
+            testIOSCamera();
+        }
+        
+        // 初始化诊断
+        (function() {
+            updateDiagnostics();
+            updateURLInfo();
+            
+            const initialStatus = document.getElementById('initialStatus');
+            const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+            const supportsGetUserMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+            
+            if (isIOS && supportsGetUserMedia) {
+                initialStatus.className = 'status warning';
+                initialStatus.innerHTML = `📱 检测到iPhone设备<br>🔄 可以开始摄像头访问测试`;
+            } else if (!supportsGetUserMedia) {
+                initialStatus.className = 'status error';
+                initialStatus.innerHTML = '❌ 当前浏览器不支持摄像头访问（需要Safari或Chrome）';
+            } else {
+                initialStatus.className = 'status';
+                initialStatus.innerHTML = '✅ 系统检测完成，可以开始摄像头测试';
+            }
+        })();
+    </script>
+</body>
+</html>

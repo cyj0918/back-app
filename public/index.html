@@ -1,0 +1,571 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HindSight Web UI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-manual-record.css">
+    <link rel="stylesheet" href="mobile-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Desktop Header -->
+        <header class="desktop-header">
+            <div class="logo">
+                <span></span>
+                <h1>HindSight</h1>
+            </div>
+            
+            <nav class="desktop-nav" id="desktopNav">
+                <button class="nav-tab active" data-tab="home">Home</button>
+                <button class="nav-tab" data-tab="camera">Camera</button>
+                <button class="nav-tab" data-tab="guide">Guide</button>
+                <button class="nav-tab" data-tab="history">History</button>
+                <button class="nav-tab" data-tab="settings">Settings</button>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary btn-sm" id="helpBtn">Help</button>
+                <button class="btn btn-primary btn-sm" id="quickStartBtn">Quick Start</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- TAB 1: Home (首頁) -->
+            <div id="home-tab" class="tab-pane active">
+                <div class="grid grid-3">
+                    <!-- Quick Start Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Quick Start</h5>
+                            <span class="card-subtitle">Begin your application immediately</span>
+                        </div>
+                        <button class="btn btn-lg btn-primary w-full" id="startApplicationBtn">
+                            Start New Application
+                        </button>
+                        <div class="mt-3">
+                            <p class="text-muted text-sm">Last Application: Yesterday</p>
+                        </div>
+                    </div>
+
+                    <!-- Usage Stats Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Usage Summary</h5>
+                            <span class="card-subtitle">This month</span>
+                        </div>
+                        <div class="grid grid-2">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary">5</div>
+                                <div class="text-sm text-muted">Applications</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-success">1 hr 15 m</div>
+                                <div class="text-sm text-muted">Total Time</div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm">Weekly Goal</span>
+                                <span class="text-sm font-medium">30%</span>
+                            </div>
+                            <div class="w-full h-2 bg-border rounded-full">
+                                <div class="h-2 bg-primary rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Reminders Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Today's Reminders</h5>
+                            <span class="card-subtitle">Stay on track</span>
+                        </div>
+                        <div id="remindersList" class="space-y-2">
+                            <div class="flex items-center gap-3 p-3 bg-accent rounded-lg">
+                                <div class="w-2 h-2 bg-warning rounded-full"></div>
+                                <div class="flex-1">
+                                    <div class="font-medium text-sm">Evening Application</div>
+                                    <div class="text-xs text-muted">Due at 8:00 PM</div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-muted text-center">No upcoming reminders</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm w-full mt-3" id="addReminderBtn">
+                            Add Reminder
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Recent Activity</h5>
+                        <span class="card-subtitle">Latest applications</span>
+                    </div>
+                    <div id="recentActivity" class="text-center py-4">
+                        <div class="text-muted">
+                            <p>No recent applications</p>
+                            <p class="text-sm">Start your first application to see activity here</p>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <!-- TAB 2: Camera (相機 + 應用) -->
+            <div id="camera-tab" class="tab-pane">
+                <div class="flex flex-col items-center justify-center min-h-[80vh]">
+                    <!-- Camera Feed Card - Centered -->
+                    <div class="card w-full max-w-4xl">
+                        <div class="card-header text-center">
+                            <h5 class="card-title">Live Camera Feed</h5>
+                            <span class="card-subtitle">Real-time application monitoring</span>
+                        </div>
+                        
+
+                        <!-- Optimized Camera Preview for Mobile One-Screen Layout -->
+                        <div class="camera-container mb-3 mx-auto" style="max-width: 320px; max-height: 200px;">
+                            <div class="camera-viewport" style="aspect-ratio: 3/4; max-height: 180px;">
+                                <video id="liveCameraFeed" class="video-element" autoplay playsinline muted></video>
+                                <div class="camera-placeholder" id="cameraPlaceholder">
+                                    <div class="text-center">
+                                        <div class="text-2xl mb-1">📷</div>
+                                        <p class="text-base font-medium">No Camera Connected</p>
+                                        <p class="text-muted text-xs">Enable rear camera</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compact Camera Controls -->
+                        <div class="mx-auto space-y-4" style="max-width: 340px;">
+                            <div class="grid grid-2 gap-3">
+                                <div class="form-group mb-0">
+                                    <label class="form-label" style="font-size: 11px;">Brightness</label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="range" class="form-range" id="brightnessSlider" min="0" max="100" value="50" style="height: 6px;">
+                                        <span class="range-value text-xs" id="brightnessValue" style="min-width: 28px; font-size: 10px;">50%</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-0">
+                                    <label class="form-label" style="font-size: 11px;">Contrast</label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="range" class="form-range" id="contrastSlider" min="0" max="100" value="50" style="height: 6px;">
+                                        <span class="range-value text-xs" id="contrastValue" style="min-width: 28px; font-size: 10px;">50%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group mb-0">
+                                    <label class="form-label" style="font-size: 11px;">Zoom</label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="range" class="form-range" id="zoomSlider" min="1" max="300" value="100" style="height: 6px;">
+                                        <span class="range-value text-xs" id="zoomValue" style="min-width: 30px; font-size: 10px;">100%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group mb-0">
+                                    <label class="form-label" style="font-size: 11px;">Rotation</label>
+                                    <div class="flex items-center gap-2">
+                                        <input type="range" class="form-range" id="rotationSlider" min="-180" max="180" value="0" style="height: 6px;">
+                                        <span class="range-value text-xs" id="rotationValue" style="min-width: 32px; font-size: 10px;">0°</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+    <!-- Simple Manual Recording Section -->
+    <div class="mx-auto bg-accent rounded-lg p-3 mb-3" style="max-width: 340px;">
+        <div class="text-center">
+            <h6 class="font-medium mb-1" style="font-size: 13px;">📝 Record Manually</h6>
+            <p class="text-xs text-muted mb-2">Record your application</p>
+            <button class="btn btn-primary btn-sm px-4 py-1" id="manualRecordBtn">
+                Record
+            </button>
+        </div>
+    </div>
+
+                        <!-- Compact Application Controls -->
+                        <div class="flex justify-center gap-2 mt-3">
+                            <button class="btn btn-success btn-sm text-xs px-3 py-1" id="enableCameraBtn" onclick="tryEnableCamera()">
+                                🔓 Enable
+                            </button>
+                            <button class="btn btn-secondary btn-sm text-xs px-3 py-1" id="screenshotBtn" disabled>
+                                📸 Photo
+                            </button>
+                            <button class="btn btn-secondary btn-sm text-xs px-3 py-1" id="recordBtn" disabled>
+                                ⏺️ Record
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Guide (應用指引) -->
+            <div id="guide-tab" class="tab-pane">
+                <div class="grid grid-2">
+                    <!-- Step Guide Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Step-by-Step Guide</h5>
+                            <span class="card-subtitle">Follow these instructions carefully</span>
+                        </div>
+                        <div id="stepGuide" class="space-y-4">
+                            <!-- Steps will be dynamically generated -->
+                        </div>
+                    </div>
+
+                    <!-- Safety Guidelines Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Safety Guidelines</h5>
+                            <span class="card-subtitle">Important precautions</span>
+                        </div>
+                        <div id="safetyGuidelines" class="space-y-3">
+                            <!-- Safety guidelines will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Frequently Asked Questions</h5>
+                        <span class="card-subtitle">Common questions and answers</span>
+                    </div>
+                    <div id="faqSection" class="space-y-3">
+                        <!-- FAQ items will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: History (使用紀錄) -->
+            <div id="history-tab" class="tab-pane">
+                <!-- Filters Section -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Filters</h5>
+                        <span class="card-subtitle">Find specific applications</span>
+                    </div>
+                    <div class="grid grid-3">
+                        <div class="form-group">
+                            <label class="form-label">Date Range</label>
+                            <input type="date" class="form-input" id="filterDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Application Area</label>
+                            <select class="form-select" id="filterArea">
+                                <option value="">All Areas</option>
+                                <option value="back-upper">Upper Back</option>
+                                <option value="back-lower">Lower Back</option>
+                                <option value="shoulder">Shoulder</option>
+                                <option value="neck">Neck Area</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Medication Type</label>
+                            <select class="form-select" id="filterMedication">
+                                <option value="">All Types</option>
+                                <option value="lotion">Lotion</option>
+                                <option value="cream">Cream</option>
+                                <option value="gel">Gel</option>
+                                <option value="spray">Spray</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-4">
+                        <button class="btn btn-secondary btn-sm" id="resetFiltersBtn">Reset Filters</button>
+                        <button class="btn btn-primary btn-sm" id="exportReportBtn">📄 Export Report</button>
+                    </div>
+                </div>
+
+                        <!-- Application Timeline -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title">Application Timeline</h5>
+                                <span class="card-subtitle">Your complete application history</span>
+                            </div>
+                            <div id="applicationTimeline" class="space-y-4">
+                                <div class="text-center py-8 text-muted">
+                                    <div class="text-4xl mb-3">📚</div>
+                                    <h4 class="font-medium mb-2">No Application History</h4>
+                                    <p class="text-sm">Start using the camera to track your applications</p>
+                                    <button class="btn btn-primary btn-sm mt-3 historyGoToCamera">
+                                        Go to Camera
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+
+            <!-- TAB 5: Settings (設定) -->
+            <div id="settings-tab" class="tab-pane">
+                <div class="grid grid-2">
+                    <!-- Bluetooth Device Settings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Device Connection</h5>
+                            <span class="card-subtitle">Bluetooth and device settings</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-accent rounded-lg">
+                                <div class="flex items-center gap-3">
+                                    <div id="bluetoothStatus" class="w-3 h-3 bg-danger rounded-full"></div>
+                                    <div>
+                                        <div class="font-medium text-sm">Bluetooth</div>
+                                        <div class="text-xs text-muted">Disconnected</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="connectDeviceBtn">
+                                    Connect Device
+                                </button>
+                            </div>
+                            <div id="pairedDevices" class="space-y-2">
+                                <div class="text-sm text-muted text-center">No paired devices</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Settings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Application Settings</h5>
+                            <span class="card-subtitle">Configure your preferences</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label">Language</label>
+                                <select class="form-select" id="languageSelect">
+                                    <option value="en">English</option>
+                                    <option value="zh-TW">繁體中文</option>
+                                    <option value="zh-CN">简体中文</option>
+                                    <option value="ja">日本語</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Camera Resolution</label>
+                                <select class="form-select" id="resolutionSelect">
+                                    <option value="640x480">640x480</option>
+                                    <option value="1280x720">1280x720</option>
+                                    <option value="1920x1080">1920x1080</option>
+                                </select>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <label class="form-label mb-0">Auto-save history</label>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" id="autoSaveToggle" checked>
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings & About -->
+                <div class="grid grid-2">
+                    <!-- Data Settings -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Data Management</h5>
+                            <span class="card-subtitle">Manage your application data</span>
+                        </div>
+                        <div class="space-y-4">
+                            <button class="btn btn-outline w-full" id="permissionsBtn">
+                                🛡️ Manage Permissions
+                            </button>
+                            <button class="btn btn-outline w-full" id="privacyPolicyBtn">
+                                📋 Privacy Policy
+                            </button>
+                            <button class="btn btn-outline w-full" id="deleteDataBtn">
+                                🗑️ Delete Application Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Demo Account -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">Demo Mode</h5>
+                            <span class="card-subtitle">Local application data storage</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div id="accountStatus">
+                                <p class="text-sm text-muted mb-3">Demo account active</p>
+                                <button class="btn btn-primary w-full" id="startDemoBtn">
+                                    ▶️ Start Demo
+                                </button>
+                            </div>
+                            <button class="btn btn-secondary btn-sm w-full" id="aboutBtn">
+                                ℹ️ About & Version Info
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Navigation (Hidden on Desktop) -->
+        <nav class="mobile-nav" id="mobileNav">
+            <button class="nav-tab active" data-tab="home">🏠<br><small>Home</small></button>
+            <button class="nav-tab" data-tab="camera">📷<br><small>Camera</small></button>
+            <button class="nav-tab" data-tab="guide">📖<br><small>Guide</small></button>
+            <button class="nav-tab" data-tab="history">📚<br><small>History</small></button>
+            <button class="nav-tab" data-tab="settings">⚙️<br><small>Settings</small></button>
+        </nav>
+    </div>
+
+
+    <!-- Modal for Application Details -->
+    <div id="applicationModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Application Details</h5>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Application details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Add Reminder -->
+    <div id="reminderModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Reminder</h5>
+                <button class="modal-close" id="reminderModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reminderForm" class="space-y-4">
+                    <div class="form-group">
+                        <label class="form-label" for="reminderTitle">Reminder Title</label>
+                        <input type="text" class="form-input" id="reminderTitle" placeholder="e.g., Evening Application" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reminderTime">Reminder Time</label>
+                        <input type="time" class="form-input" id="reminderTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reminderDescription">Description (Optional)</label>
+                        <textarea class="form-input" id="reminderDescription" rows="3" placeholder="Additional notes or instructions"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-3 mt-4">
+                        <button type="button" class="btn btn-secondary" id="cancelReminderBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Reminder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Manual Application Recording -->
+    <div id="manualRecordModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h5 class="modal-title">Record Application</h5>
+                <button class="modal-close" id="manualRecordModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="manualRecordForm" class="space-y-4">
+                    <div class="form-group">
+                        <label class="form-label" for="recordArea">Application Area</label>
+                        <select class="form-select" id="recordArea" required>
+                            <option value="">Select area</option>
+                            <option value="Upper Back">Upper Back</option>
+                            <option value="Lower Back">Lower Back</option>
+                            <option value="Shoulder">Shoulder</option>
+                            <option value="Neck Area">Neck Area</option>
+                            <option value="Upper Arms">Upper Arms</option>
+                            <option value="Lower Arms">Lower Arms</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="recordMedication">Medication Type</label>
+                        <select class="form-select" id="recordMedication" required>
+                            <option value="">Select medication</option>
+                            <option value="Lotion">Lotion</option>
+                            <option value="Cream">Cream</option>
+                            <option value="Gel">Gel</option>
+                            <option value="Spray">Spray</option>
+                            <option value="Ointment">Ointment</option>
+                            <option value="Foam">Foam</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="recordDuration">Duration (minutes)</label>
+                        <input type="number" class="form-input" id="recordDuration" min="1" max="120" value="15" required>
+                        <span class="text-xs text-muted">How long did the application take?</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Application Success</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="recordSuccess" value="true" class="mr-2" checked>
+                                <span class="text-sm">✅ Success</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer">
+                                <input type="radio" name="recordSuccess" value="false" class="mr-2">
+                                <span class="text-sm">❌ Issue</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="recordNotes">Notes (Optional)</label>
+                        <textarea class="form-input" id="recordNotes" rows="3" placeholder="Any additional notes about this application..."></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end gap-3 mt-6">
+                        <button type="button" class="btn btn-secondary" id="cancelManualRecordBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="modules/pages/HistoryModule.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

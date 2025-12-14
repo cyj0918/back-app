@@ -1,0 +1,446 @@
+/* Manual Application Recording Styles */
+
+/* Manual Record Button Styling */
+#manualRecordBtn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+/* Manual Recording Section - Centered */
+.manual-recording-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+/* Camera Tab - Manual Recording Section Centering */
+#camera-tab .max-w-2xl.mx-auto.bg-accent.rounded-lg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Ensure the button is perfectly centered in the camera tab */
+#camera-tab #manualRecordBtn {
+    margin: 0 auto !important;
+    display: inline-flex !important;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-width: fit-content;
+}
+
+/* Camera page flex layout enhancement for centering */
+#camera-tab .flex.flex-col.items-center.justify-center.min-h-\[80vh\] {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+/* Manual recording section in camera tab - enhanced centering */
+#camera-tab .max-w-2xl.mx-auto.bg-accent.rounded-lg.p-4.mb-4 .text-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 120px; /* Ensure enough space for centering */
+}
+
+/* Manual Record Modal Enhanced Styles */
+#manualRecordModal .modal-content {
+    max-width: 500px;
+    background: var(--bg-primary);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+#manualRecordModal .modal-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-radius: 16px 16px 0 0;
+    padding: 1.5rem;
+}
+
+#manualRecordModal .modal-title {
+    color: white;
+    font-size: 1.25rem;
+}
+
+#manualRecordModal .modal-close {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#manualRecordModal .modal-close:hover {
+    color: white;
+}
+
+#manualRecordModal .modal-body {
+    padding: 2rem;
+}
+
+/* Form Styling for Manual Record */
+#manualRecordForm .form-group {
+    margin-bottom: 1.5rem;
+}
+
+#manualRecordForm .form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+#manualRecordForm .form-select,
+#manualRecordForm .form-input,
+#manualRecordForm .form-textarea {
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+#manualRecordForm .form-select:focus,
+#manualRecordForm .form-input:focus,
+#manualRecordForm .form-textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+#manualRecordForm .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8.5L1.5 4h9L6 8.5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 12px;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+/* Radio Button Group for Success/Failure */
+.success-radio-group {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.success-radio-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: var(--bg-secondary);
+    flex: 1;
+}
+
+.success-radio-group label:hover {
+    border-color: var(--primary-light);
+    background: var(--bg-accent);
+}
+
+.success-radio-group input[type="radio"] {
+    margin-right: 0.75rem;
+    transform: scale(1.2);
+}
+
+.success-radio-group label:has(input:checked) {
+    border-color: var(--primary);
+    background: rgba(37, 99, 235, 0.1);
+    font-weight: 600;
+}
+
+/* Manual Record Section Background */
+.manual-recording-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+    border: 2px solid #dbeafe;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    max-width: 600px;
+}
+
+.manual-recording-section h6 {
+    color: var(--primary-dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.manual-recording-section p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Recording Success Indicators */
+.record-success-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.record-success-indicator.success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.record-success-indicator.issue {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Animations for manual record */
+@keyframes slideInFromRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutToRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+
+.modal.show .manual-record-modal {
+    animation: slideInFromRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.manual-record-modal.closing {
+    animation: slideOutToRight 0.3s ease-out;
+}
+
+/* Enhanced Form Validation */
+.form-group.error .form-select,
+.form-group.error .form-input {
+    border-color: var(--danger);
+}
+
+.form-group.error .form-label {
+    color: var(--danger);
+}
+
+.form-group.success .form-select,
+.form-group.success .form-input {
+    border-color: var(--success);
+}
+
+.form-group.success .form-label {
+    color: var(--success);
+}
+
+/* Responsive for Manual Record */
+@media (max-width: 768px) {
+    #manualRecordModal .modal-content {
+        max-width: calc(100vw - 2rem);
+        margin: 1rem;
+        border-radius: 12px;
+    }
+    
+    #manualRecordModal .modal-body {
+        padding: 1.5rem;
+    }
+    
+    .success-radio-group {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .success-radio-group label {
+        padding: 1rem;
+    }
+    
+    #manualRecordBtn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Recording Status Display */
+.recording-status {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--success);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.recording-status.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Camera Section for Manual Record */
+.camera-section-with-record {
+    position: relative;
+}
+
+.manual-record-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.manual-record-overlay .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Manual Record Instructions */
+.record-instructions {
+    background: linear-gradient(135deg, var(--bg-accent), #dbeafe);
+    border-left: 4px solid var(--primary);
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+}
+
+.record-instructions h6 {
+    color: var(--primary-dark);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.record-instructions p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.record-instructions ul {
+    margin: 0.5rem 0;
+    padding-left: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.record-instructions li {
+    margin: 0.25rem 0;
+    line-height: 1.4;
+}
+
+/* Integration with existing modal system */
+#manualRecordModal .modal-background {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+/* Ensure smooth transitions */
+#manualRecordModal,
+#manualRecordModal .modal-content {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar for long content */
+#manualRecordForm {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 1px; /* For smooth scrolling */
+}
+
+#manualRecordForm::-webkit-scrollbar {
+    width: 6px;
+}
+
+#manualRecordForm::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+#manualRecordForm::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Accessibility improvements */
+#manualRecordModal .form-select:focus-visible,
+#manualRecordModal .form-input:focus-visible,
+#manualRecordModal .form-textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Enhanced button interactions */
+#manualRecordModal button:hover {
+    transform: translateY(-1px);
+}
+
+#manualRecordModal button:active {
+    transform: translateY(0);
+}
+
+/* Loading state for manual record */
+.manual-record-loading {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: 8px;
+}
+
+/* Success animation */
+.record-success {
+    animation: recordSuccess 0.6s ease-out;
+}
+
+@keyframes recordSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Integration with existing CSS variables and classes */
+:root {
+    --manual-record-primary: var(--primary);
+    --manual-record-success: var(--success);
+    --manual-record-error: var(--danger);
+    --manual-record-border: var(--border);
+    --manual-record-accent: var(--bg-accent);
+}
